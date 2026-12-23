@@ -1,3 +1,6 @@
 spring:
   application:
     name: ledger
+  jpa:
+    hibernate:
+      ddl-auto: validate
