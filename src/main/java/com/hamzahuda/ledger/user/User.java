@@ -42,12 +42,6 @@ public class User {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-    public UUID getId() { return id; }
-    public String getEmail() { return email; }
-    public String getPasswordHash() { return passwordHash; }
-    public Role getRole() { return role; }
-    public Instant getCreatedAt() { return createdAt; }
-
     @Override
     public String toString() {
         return "User{id=" + id + ", email='" + email + "', role=" + role + "}";
