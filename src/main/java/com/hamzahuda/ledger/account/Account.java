@@ -75,4 +75,12 @@ public class Account {
     public boolean isOwnedBy(UUID userId) {
         return ownerId != null && ownerId.equals(userId);
     }
+
+    public UUID getId() { return id; }
+    public UUID getOwnerId() { return ownerId; }
+    public AccountType getType() { return type; }
+    public String getSystemCode() { return systemCode; }
+    public Direction getNormality() { return normality; }
+    public long getBalanceMinor() { return balanceMinor; }
+    public Instant getCreatedAt() { return createdAt; }
 }

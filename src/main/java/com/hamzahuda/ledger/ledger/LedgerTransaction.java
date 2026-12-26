@@ -79,4 +79,28 @@ public class LedgerTransaction {
     public List<LedgerEntry> getEntries() {
         return Collections.unmodifiableList(entries);
     }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public TransactionType getType() {
+        return type;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public UUID getInitiatedBy() {
+        return initiatedBy;
+    }
+
+    public UUID getReversesId() {
+        return reversesId;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

@@ -46,4 +46,24 @@ public class User {
     public String toString() {
         return "User{id=" + id + ", email='" + email + "', role=" + role + "}";
     }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

@@ -53,4 +53,28 @@ public class LedgerEntry {
         }
         this.amountMinor = amountMinor;
     }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public LedgerTransaction getTransaction() {
+        return transaction;
+    }
+
+    public UUID getAccountId() {
+        return accountId;
+    }
+
+    public Direction getDirection() {
+        return direction;
+    }
+
+    public long getAmountMinor() {
+        return amountMinor;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }
