@@ -1,7 +1,7 @@
 services:
   db:
     container_name: postgres
-    image: postgres:latest
+    image: postgres:18
     restart: unless-stopped
     env_file:
       - .env
