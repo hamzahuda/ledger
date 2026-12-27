@@ -30,3 +30,18 @@ CREATE TABLE accounts (
 );
 
 CREATE INDEX accounts_owner_id_idx ON accounts (owner_id);
+
+CREATE FUNCTION prevent_account_identity_changes() RETURNS trigger
+    LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'Account % cannot be changed: only its balance may be updated', OLD.id;
+END;
+$$;
+
+CREATE TRIGGER accounts_identity_immutable
+    BEFORE UPDATE ON accounts
+    FOR EACH ROW
+    WHEN ((OLD.id, OLD.owner_id, OLD.type, OLD.system_code, OLD.normality, OLD.created_at)
+        IS DISTINCT FROM
+        (NEW.id, NEW.owner_id, NEW.type, NEW.system_code, NEW.normality, NEW.created_at))
+EXECUTE FUNCTION prevent_account_identity_changes();
