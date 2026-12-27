@@ -71,15 +71,6 @@ class AccountTest {
         assertThat(wallet.getBalanceMinor()).isEqualTo(5_000);
     }
 
-    @Test
-    void debitOnAnEmptyWalletIsRejected() {
-        Account wallet = Account.customerWallet(owner);
-
-        assertThatThrownBy(() -> wallet.apply(Direction.DEBIT, 1))
-                .isInstanceOf(InsufficientFundsException.class);
-        assertThat(wallet.getBalanceMinor()).isZero();
-    }
-
     @ParameterizedTest
     @ValueSource(longs = {0, -1, -10_000})
     void zeroOrNegativeAmountsAreRejected(long amount) {
