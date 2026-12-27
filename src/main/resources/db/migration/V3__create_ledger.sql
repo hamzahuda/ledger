@@ -17,6 +17,9 @@ CREATE TABLE ledger_transactions (
     CONSTRAINT ledger_transactions_reversal_link
         CHECK ((type = 'REVERSAL') = (reverses_id IS NOT NULL)),
 
+    -- a transaction can't reverse itself
+    CONSTRAINT ledger_transactions_not_self_reversal CHECK (reverses_id <> id),
+
     -- a transaction can be reversed at most once
     CONSTRAINT ledger_transactions_reversed_once UNIQUE (reverses_id)
 );
