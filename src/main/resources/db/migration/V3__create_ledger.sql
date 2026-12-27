@@ -8,6 +8,7 @@ CREATE TABLE ledger_transactions (
     initiated_by UUID        REFERENCES users (id),                -- NULL if started by the system
     reverses_id  UUID        REFERENCES ledger_transactions (id),  -- set only on reversals
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    created_xid  XID8        NOT NULL DEFAULT pg_current_xact_id(),
 
     CONSTRAINT ledger_transactions_type_valid
         CHECK (type IN ('DEPOSIT', 'WITHDRAWAL', 'TRANSFER', 'REVERSAL')),
