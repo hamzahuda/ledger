@@ -6,5 +6,6 @@ CREATE TABLE users (
     created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
 
     CONSTRAINT users_email_unique UNIQUE (email),
+    CONSTRAINT users_email_normalised CHECK (email = lower(btrim(email))),
     CONSTRAINT users_role_valid   CHECK (role IN ('USER', 'ADMIN'))
 );
