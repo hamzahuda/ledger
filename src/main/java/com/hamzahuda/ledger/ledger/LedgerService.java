@@ -5,6 +5,8 @@ import com.hamzahuda.ledger.account.AccountNotFoundException;
 import com.hamzahuda.ledger.account.AccountService;
 import com.hamzahuda.ledger.account.InsufficientFundsException;
 import com.hamzahuda.ledger.ledger.LedgerCommand.Transfer;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,10 +19,12 @@ public class LedgerService {
 
     private final AccountService accountService;
     private final LedgerTransactionRepository transactions;
+    private final LedgerEntryRepository entries;
 
-    LedgerService(AccountService accountService, LedgerTransactionRepository transactions) {
+    LedgerService(AccountService accountService, LedgerTransactionRepository transactions, LedgerEntryRepository entries) {
         this.accountService = accountService;
         this.transactions = transactions;
+        this.entries = entries;
     }
 
     /**
@@ -45,6 +49,16 @@ public class LedgerService {
             transaction.addEntry(line.accountId(), line.direction(), line.amountMinor());
         }
         return transactions.save(transaction);
+    }
+
+    /**
+     * An account's entries, newest first.
+     * @throws AccountNotFoundException if the account doesn't exist or belongs to someone else
+     */
+    @Transactional(readOnly = true)
+    public Page<LedgerEntry> entryHistory(UUID accountId, UUID userId, int page, int size) {
+        accountService.getOwned(accountId, userId);
+        return entries.findByAccountIdOrderByCreatedAtDescIdAsc(accountId, PageRequest.of(page, size));
     }
 
     private static void requireOwner(Account account, UUID userId) {
