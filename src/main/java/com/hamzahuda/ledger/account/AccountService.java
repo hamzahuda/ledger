@@ -37,4 +37,14 @@ public class AccountService {
         }
         return found;
     }
+
+    public Account getOwned(UUID accountId, UUID userId) {
+        return accounts.findById(accountId)
+                .filter(account -> account.isOwnedBy(userId))
+                .orElseThrow(() -> new AccountNotFoundException(accountId));
+    }
+
+    public Account createWallet(UUID ownerId) {
+        return accounts.save(Account.customerWallet(ownerId));
+    }
 }
